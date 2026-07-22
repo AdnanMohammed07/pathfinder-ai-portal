@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { useState } from 'react';
+import { HiMenu } from 'react-icons/hi';
+import { FaRocket } from 'react-icons/fa';
 import Sidebar from './components/Sidebar';
 import MentorChat from './components/MentorChat';
 import LandingPage from './pages/LandingPage';
@@ -50,10 +53,30 @@ function PublicRoute() {
 }
 
 function DashboardLayout() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-dark-950">
-      <Sidebar />
-      <div className="ml-64">
+      {/* Mobile Header */}
+      <div className="md:hidden fixed top-0 w-full z-40 bg-dark-900/80 backdrop-blur-xl border-b border-dark-700/50 px-4 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-violet flex items-center justify-center">
+            <FaRocket className="text-white text-sm" />
+          </div>
+          <span className="text-lg font-bold text-white">PathFinder<span className="gradient-text">AI</span></span>
+        </div>
+        <button
+          onClick={() => setIsMobileMenuOpen(true)}
+          className="p-2 text-dark-300 hover:text-white bg-dark-800 rounded-lg"
+        >
+          <HiMenu className="text-2xl" />
+        </button>
+      </div>
+
+      <Sidebar isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+      
+      {/* Main Content Area - add top padding on mobile for header */}
+      <div className="ml-0 md:ml-64 pt-16 md:pt-0">
         <Outlet />
       </div>
       <MentorChat />

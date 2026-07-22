@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
-import { HiHome, HiSparkles, HiMap, HiAcademicCap, HiStar, HiLogout, HiFire } from 'react-icons/hi';
+import { HiHome, HiSparkles, HiMap, HiAcademicCap, HiStar, HiLogout, HiFire, HiX } from 'react-icons/hi';
 import { FaTrophy, FaRocket } from 'react-icons/fa';
 
 const navItems = [
@@ -12,7 +12,7 @@ const navItems = [
   { to: '/certificate', icon: <HiAcademicCap />, label: 'Certificates' },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ isOpen, onClose }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -22,14 +22,35 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 h-screen w-64 bg-dark-900/80 backdrop-blur-xl border-r border-dark-700/50 flex flex-col z-40">
-      {/* Logo */}
-      <div className="px-6 h-16 flex items-center border-b border-dark-700/30">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-violet flex items-center justify-center mr-2">
-          <FaRocket className="text-white text-sm" />
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="md:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+          onClick={onClose}
+        />
+      )}
+
+      <aside 
+        className={`fixed left-0 top-0 h-screen w-64 bg-dark-900/90 md:bg-dark-900/80 backdrop-blur-xl border-r border-dark-700/50 flex flex-col z-50 transition-transform duration-300 ${
+          isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+        }`}
+      >
+        {/* Logo & Close Button */}
+        <div className="px-6 h-16 flex items-center justify-between border-b border-dark-700/30">
+          <div className="flex items-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-violet flex items-center justify-center mr-2">
+              <FaRocket className="text-white text-sm" />
+            </div>
+            <span className="text-lg font-bold text-white">PathFinder<span className="gradient-text">AI</span></span>
+          </div>
+          <button 
+            onClick={onClose}
+            className="md:hidden text-dark-300 hover:text-white"
+          >
+            <HiX className="text-2xl" />
+          </button>
         </div>
-        <span className="text-lg font-bold text-white">PathFinder<span className="gradient-text">AI</span></span>
-      </div>
 
       {/* User */}
       <div className="px-6 py-5 border-b border-dark-700/30">
@@ -80,6 +101,7 @@ export default function Sidebar() {
           Sign Out
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

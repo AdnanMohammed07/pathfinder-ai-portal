@@ -105,7 +105,7 @@ export default function ProfileSetupPage() {
               {/* Step 0: Education */}
               {step === 0 && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="input-label">Education Level</label>
                       <select value={form.education} onChange={e => setForm({ ...form, education: e.target.value })} className="input-field">
@@ -126,7 +126,7 @@ export default function ProfileSetupPage() {
                     <label className="input-label">Institution</label>
                     <input type="text" value={form.institution} onChange={e => setForm({ ...form, institution: e.target.value })} placeholder="Your university/college" className="input-field" />
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label className="input-label">Graduation Year</label>
                       <input type="number" value={form.year} onChange={e => setForm({ ...form, year: e.target.value })} placeholder="2025" className="input-field" />
@@ -161,7 +161,7 @@ export default function ProfileSetupPage() {
 
               {/* Step 2: Interests */}
               {step === 2 && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {INTERESTS.map(interest => (
                     <button
                       key={interest}
@@ -216,7 +216,7 @@ export default function ProfileSetupPage() {
 
               {/* Step 4: Career Goal */}
               {step === 4 && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {GOALS.map(goal => (
                     <button
                       key={goal}

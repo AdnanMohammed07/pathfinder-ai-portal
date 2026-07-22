@@ -73,8 +73,8 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="p-8 space-y-6">
-        <div className="skeleton h-20 w-96 rounded-2xl" />
-        <div className="grid grid-cols-4 gap-6">
+        <div className="skeleton h-20 w-96 max-w-full rounded-2xl" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[...Array(4)].map((_, i) => <div key={i} className="skeleton h-32 rounded-2xl" />)}
         </div>
         <div className="skeleton h-64 rounded-2xl" />
@@ -85,7 +85,7 @@ export default function DashboardPage() {
   return (
     <div className="p-6 md:p-8 space-y-8">
       {/* Welcome */}
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-between items-end flex-wrap gap-4">
+      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <div>
           <h1 className="text-3xl font-bold text-white mb-1">
             Welcome back, {user?.name?.split(' ')[0]} 👋
@@ -110,8 +110,8 @@ export default function DashboardPage() {
       {activeProgress && activeProgress.courseId && (
         <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }} className="card border-primary-500/30 bg-primary-500/5 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-3xl rounded-full" />
-          <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
-            <div className="text-6xl p-4 bg-dark-900/50 rounded-2xl border border-dark-700/50">
+          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div className="text-5xl md:text-6xl p-4 bg-dark-900/50 rounded-2xl border border-dark-700/50">
               {activeProgress.courseId.icon}
             </div>
             <div className="flex-1 w-full">
